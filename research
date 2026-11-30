@@ -1,0 +1,160 @@
+# Studying AI and Working Legitimacy: Data Analysis Framework
+
+## Research question
+
+**How does employees’ use of artificial intelligence affect perceptions of professional legitimacy, including competence, authority, authenticity, trust, and perceived job security?**
+
+## Proposed hypotheses
+
+- **H1:** Higher AI-use intensity is associated with increased perceptions of performance competence.
+- **H2:** AI use can reduce perceived legitimacy if employees are seen as overly dependent on automated systems.
+- **H3:** Transparent disclosure of AI use improves perceived legitimacy.
+- **H4:** The effect varies by occupation, task criticality, seniority, and organizational AI policy.
+- **H5:** Generative AI use increases efficiency but creates a measurable “authenticity penalty” for certain human-facing tasks.
+
+## Dataset design
+
+### Unit of observation
+Individual employee-task period, such as weekly or monthly observations, with repeated measures whenever available.
+
+### Core variables
+- **Dependent variables**
+  - Perceived competence
+  - Professional authority
+  - Work authenticity
+  - Colleague trust
+  - Manager evaluation
+  - Job security
+  - Overall working legitimacy
+- **AI-use variables**
+  - Number of AI-assisted tasks
+  - Percentage of work supported by AI
+  - Frequency of AI use
+  - Type of AI tool
+  - AI-generated versus human-modified work
+  - Disclosure of AI use
+  - Level of human oversight
+- **Control variables**
+  - Role and occupation
+  - Experience
+  - Seniority
+  - Education
+  - Workload
+  - Organizational tenure
+  - Team size
+  - AI training
+  - Existing attitudes toward AI
+
+## Statistical analysis
+
+### 1. Descriptive analysis
+Calculate:
+- Means and medians
+- AI-adoption rates
+- Distribution of AI use by role
+- Correlations among legitimacy measures
+- Missing-data patterns
+- By-group differences
+
+Use visualizations such as histograms, heat maps, adoption curves, and box plots.
+
+### 2. Reliability and construct validity
+Where legitimacy is measured with survey scales:
+- Cronbach’s alpha or McDonald’s omega
+- Exploratory and confirmatory factor analysis
+- Inter-rater reliability for expert-coded outcomes
+
+### 3. Regression analysis
+
+Estimate:
+
+\[
+Legitimacy_{it}
+=
+\beta_0+
+\beta_1 AIUse_{it}+
+\beta_2 Transparency_{it}+
+\beta_3 HumanOversight_{it}+
+\beta_4 AIUse_{it}\times Transparency_{it}
++
+Controls_{it}
++
+\epsilon_{it}
+\]
+
+Add:
+- Fixed effects for person and time
+- Clustered standard errors
+- Logistic regression for binary outcomes
+- Count models for task-level AI use
+- Mixed-effects models for employees nested within teams or organizations
+
+### 4. Moderation analysis
+Test whether legitimacy effects differ by:
+- Seniority
+- Age
+- Occupation
+- Task type
+- Disclosure practices
+- Organizational policy
+- Human versus automated decision contexts
+
+### 5. Causal design
+If observational data are insufficient, consider:
+- Randomized AI-assistance experiments
+- Pre/post AI-policy intervention studies
+- Instrumental variables
+- Difference-in-differences
+- Propensity-score matching
+- Natural-experiment or phased rollout designs
+
+Potential experimental treatments:
+- AI use disclosed versus not disclosed
+- AI-generated content versus human-edited content
+- High versus low human oversight
+- Mandatory versus voluntary AI use
+- Productivity gains with and without attribution
+
+## Suggested outcome measures
+
+| Outcome | Example measure |
+|---|---|
+| Competence | Supervisor rating, task quality, peer assessment |
+| Authority | Decision influence, autonomy, leadership opportunities |
+| Authenticity | Survey rating of original, personal, and genuine work |
+| Trust | Trust in employee work and willingness to collaborate |
+| Job security | Survey measure and voluntary turnover |
+| Productivity | Completion time and quality-adjusted output |
+| Legitimacy | Composite standardized latent score |
+
+## Qualitative complement
+
+Conduct interviews or focus groups to examine:
+- Fear of replacement
+- Perceptions of cheating or deskilling
+- Organizational pressure to adopt AI
+- Attribution of successful work
+- Accountability for AI-generated decisions
+- Unequal access to training and tools
+
+Qualitative themes can be used to refine measures and interpret unexpected statistical effects.
+
+## Bias and fairness checks
+
+- Compare results across gender, age, disability status, role, and organizational level.
+- Report missingness and attrition.
+- Test for unequal AI access and unequal treatment.
+- Distinguish performance effects from manager perception effects.
+- Avoid treating legitimacy as an objective or universal construct.
+- Use preregistration and robust sensitivity analyses.
+
+## Deliverables
+
+1. Data-cleaning and transformation specification
+2. Descriptive statistics and visualization package
+3. Regressions with model diagnostics
+4. Mediation and moderation analysis
+5. Causal-estimation plan
+6. Qualitative coding framework
+7. Reproducible analysis code
+8. Limitation and ethics report
