@@ -1,160 +1,135 @@
-# Studying AI and Working Legitimacy: Data Analysis Framework
+# 蒙特卡洛模拟：均匀随机数累加估计自然常数 e
 
-## Research question
+一个纯前端的交互式教学网页。它反复抽取 0 到 1 之间的均匀随机数并累加，记录"累加和第一次超过 1"所需的个数 N。重复很多次后，N 的平均值会逼近自然常数 e ≈ 2.71828。
 
-**How does employees’ use of artificial intelligence affect perceptions of professional legitimacy, including competence, authority, authenticity, trust, and perceived job security?**
+无需安装、无需服务器，用浏览器打开 `index.html` 即可运行。
 
-## Proposed hypotheses
+---
 
-- **H1:** Higher AI-use intensity is associated with increased perceptions of performance competence.
-- **H2:** AI use can reduce perceived legitimacy if employees are seen as overly dependent on automated systems.
-- **H3:** Transparent disclosure of AI use improves perceived legitimacy.
-- **H4:** The effect varies by occupation, task criticality, seniority, and organizational AI policy.
-- **H5:** Generative AI use increases efficiency but creates a measurable “authenticity penalty” for certain human-facing tasks.
+## 1. 功能
 
-## Dataset design
-
-### Unit of observation
-Individual employee-task period, such as weekly or monthly observations, with repeated measures whenever available.
-
-### Core variables
-- **Dependent variables**
-  - Perceived competence
-  - Professional authority
-  - Work authenticity
-  - Colleague trust
-  - Manager evaluation
-  - Job security
-  - Overall working legitimacy
-- **AI-use variables**
-  - Number of AI-assisted tasks
-  - Percentage of work supported by AI
-  - Frequency of AI use
-  - Type of AI tool
-  - AI-generated versus human-modified work
-  - Disclosure of AI use
-  - Level of human oversight
-- **Control variables**
-  - Role and occupation
-  - Experience
-  - Seniority
-  - Education
-  - Workload
-  - Organizational tenure
-  - Team size
-  - AI training
-  - Existing attitudes toward AI
-
-## Statistical analysis
-
-### 1. Descriptive analysis
-Calculate:
-- Means and medians
-- AI-adoption rates
-- Distribution of AI use by role
-- Correlations among legitimacy measures
-- Missing-data patterns
-- By-group differences
-
-Use visualizations such as histograms, heat maps, adoption curves, and box plots.
-
-### 2. Reliability and construct validity
-Where legitimacy is measured with survey scales:
-- Cronbach’s alpha or McDonald’s omega
-- Exploratory and confirmatory factor analysis
-- Inter-rater reliability for expert-coded outcomes
-
-### 3. Regression analysis
-
-Estimate:
-
-\[
-Legitimacy_{it}
-=
-\beta_0+
-\beta_1 AIUse_{it}+
-\beta_2 Transparency_{it}+
-\beta_3 HumanOversight_{it}+
-\beta_4 AIUse_{it}\times Transparency_{it}
-+
-Controls_{it}
-+
-\epsilon_{it}
-\]
-
-Add:
-- Fixed effects for person and time
-- Clustered standard errors
-- Logistic regression for binary outcomes
-- Count models for task-level AI use
-- Mixed-effects models for employees nested within teams or organizations
-
-### 4. Moderation analysis
-Test whether legitimacy effects differ by:
-- Seniority
-- Age
-- Occupation
-- Task type
-- Disclosure practices
-- Organizational policy
-- Human versus automated decision contexts
-
-### 5. Causal design
-If observational data are insufficient, consider:
-- Randomized AI-assistance experiments
-- Pre/post AI-policy intervention studies
-- Instrumental variables
-- Difference-in-differences
-- Propensity-score matching
-- Natural-experiment or phased rollout designs
-
-Potential experimental treatments:
-- AI use disclosed versus not disclosed
-- AI-generated content versus human-edited content
-- High versus low human oversight
-- Mandatory versus voluntary AI use
-- Productivity gains with and without attribution
-
-## Suggested outcome measures
-
-| Outcome | Example measure |
+| 模块 | 说明 |
 |---|---|
-| Competence | Supervisor rating, task quality, peer assessment |
-| Authority | Decision influence, autonomy, leadership opportunities |
-| Authenticity | Survey rating of original, personal, and genuine work |
-| Trust | Trust in employee work and willingness to collaborate |
-| Job security | Survey measure and voluntary turnover |
-| Productivity | Completion time and quality-adjusted output |
-| Legitimacy | Composite standardized latent score |
+| 原理 | 用公式展示抽样方式、停止规则和理论期望 |
+| 控制面板 | 滑块设置模拟总组数（100 – 20,000），两个按钮分别运行单组演示和批量模拟；进度条与状态文字显示运行进度 |
+| 指标卡 | e 估计值、理论真值、绝对误差（附相对误差）、已完成组数（附标准误），模拟过程中实时更新 |
+| 单组试验演示 | 逐个抽取随机数（每步约 0.45 秒），左侧列出每次的 Xᵢ 与累加和 Sᵢ，右图显示累加轨迹、阈值线 S = 1 以及停止位置 |
+| 收敛过程图 | 前 n 组的累计均值随组数变化的曲线，叠加理论值 e 与理论 95% 波动带 |
+| N 的取值分布图 | 各取值的模拟频次（柱），叠加理论频次（橙色点线）；悬停可看到占比 |
 
-## Qualitative complement
+---
 
-Conduct interviews or focus groups to examine:
-- Fear of replacement
-- Perceptions of cheating or deskilling
-- Organizational pressure to adopt AI
-- Attribution of successful work
-- Accountability for AI-generated decisions
-- Unequal access to training and tools
+## 2. 数学原理
 
-Qualitative themes can be used to refine measures and interpret unexpected statistical effects.
+设 X₁, X₂, … 独立服从 U(0,1)，Sₙ = X₁ + … + Xₙ，定义
 
-## Bias and fairness checks
+> N = min{ n : Sₙ > 1 }
 
-- Compare results across gender, age, disability status, role, and organizational level.
-- Report missingness and attrition.
-- Test for unequal AI access and unequal treatment.
-- Distinguish performance effects from manager perception effects.
-- Avoid treating legitimacy as an objective or universal construct.
-- Use preregistration and robust sensitivity analyses.
+**关键事实**：n 个 U(0,1) 之和不超过 1 的概率等于 n 维单纯形的体积，
 
-## Deliverables
+> P(Sₙ ≤ 1) = 1 / n!
 
-1. Data-cleaning and transformation specification
-2. Descriptive statistics and visualization package
-3. Regressions with model diagnostics
-4. Mediation and moderation analysis
-5. Causal-estimation plan
-6. Qualitative coding framework
-7. Reproducible analysis code
-8. Limitation and ethics report
+由于"N > n"等价于"Sₙ ≤ 1"，可以得到：
+
+- **分布**：P(N = k) = P(N > k−1) − P(N > k) = 1/(k−1)! − 1/k! = (k−1)/k!，k ≥ 2
+- **期望**：E(N) = Σₙ≥₀ P(N > n) = Σₙ≥₀ 1/n! = **e**
+- **方差**：E(N²) = Σₙ≥₀ (2n+1)·P(N > n) = 3e，所以 Var(N) = 3e − e² ≈ 0.766，标准差 σ ≈ 0.875
+
+页面中的两个理论参照即由此计算：
+
+- 收敛图的 95% 波动带：e ± 1.96·σ/√n（中心极限定理）
+- 分布图的理论频次：总组数 × (k−1)/k!
+
+例如模拟 5,000 组时，标准误约为 0.875/√5000 ≈ 0.012，所以估计值通常落在 2.69 – 2.74 之间。要再提高一位精度，组数约需增加到 100 倍。
+
+---
+
+## 3. 文件结构
+
+```
+mc-e/
+├── index.html      页面结构（标题、原理、控制面板、指标卡、三张图的容器）
+├── css/
+│   └── style.css   页面样式（卡片布局、配色、响应式断点）
+├── js/
+│   └── main.js     模拟逻辑与绘图
+└── README.md       本说明文件
+```
+
+---
+
+## 4. 运行方式
+
+**方法一：直接打开**
+
+双击 `index.html`，用 Chrome、Edge、Firefox 或 Safari 打开即可。
+
+**方法二：本地服务器（可选）**
+
+```bash
+cd mc-e
+python3 -m http.server 8000
+# 浏览器访问 http://localhost:8000
+```
+
+> 页面通过 CDN 加载 Plotly.js 与 MathJax，首次打开需要联网。如需离线使用，见第 7 节。
+
+---
+
+## 5. 使用说明
+
+1. 点击 **演示单组试验**，观察一次试验：随机数逐个出现，累加和越过红色虚线（S = 1）时停止，并显示本组的 N。可以多点几次，N 通常是 2 或 3，偶尔会更大。
+2. 拖动 **模拟总组数** 滑块选择组数。
+3. 点击 **开始蒙特卡洛模拟**，观察：
+   - 指标卡中的估计值逐渐接近 2.718282，标准误随组数增加而下降；
+   - 收敛图中的蓝线在初期波动较大，之后收窄并停留在浅蓝色波动带内；
+   - 分布图中的柱子与橙色理论点逐渐吻合。
+4. 运行期间按钮和滑块会暂时锁定，完成后自动恢复。
+
+---
+
+## 6. 代码说明（`js/main.js`）
+
+| 函数 / 代码块 | 作用 |
+|---|---|
+| `eTrue`、`SD` | 理论值 e 与 N 的理论标准差 √(3e − e²) |
+| `C`、`FONT`、`baseLayout()`、`axis()` | 统一的颜色、字体与 Plotly 布局模板 |
+| `singleTrial()` | 执行一次试验，返回 `{N, seq, cumsum}`：停止所需个数、随机数序列、累加和序列 |
+| `drawEmpty()` | 页面加载时绘制三张带提示的空白图 |
+| `btnOne.onclick` / `drawOne(res, k)` | 单组演示：每 450 毫秒追加一个随机数，同步更新列表与轨迹图 |
+| `btnRun.onclick` | 批量模拟：总组数分为约 120 帧运行，每帧结束后更新指标与图表并让出主线程（`requestAnimationFrame`），保持页面流畅 |
+| `updateMetrics()` | 用累计的 Σ N 与 Σ N² 计算均值、误差、样本标准差和标准误 |
+| `drawConv()` | 绘制累计均值曲线（最多采样约 450 个点）、e 参考线与理论 95% 波动带 |
+| `drawHist()` | 绘制 N 的模拟频次柱状图与理论频次 |
+| `setBusy()` | 运行期间禁用按钮与滑块 |
+
+**性能设计**：批量模拟使用累计求和（O(1) 更新均值），而不是每组都对全部结果重新求和；图表用 `Plotly.react` 增量更新。20,000 组通常在几秒内完成。
+
+---
+
+## 7. 常见修改
+
+| 想要修改 | 位置 |
+|---|---|
+| 组数范围或默认值 | `index.html` 中 `#trials-slider` 的 `min`、`max`、`value`、`step` |
+| 单组演示的速度 | `main.js` 中 `await sleep(450)` 的毫秒数 |
+| 批量模拟的动画帧数 | `main.js` 中 `const frames = 120` |
+| 收敛图的纵轴范围 | `drawConv()` 中 `range:[2.0,3.4]`（同时修改波动带的截断值） |
+| 配色 | `style.css` 顶部的 CSS 变量，以及 `main.js` 中的常量 `C` |
+| 离线使用 | 下载 `plotly-2.35.2.min.js` 与 MathJax 到本地，并把 `index.html` 中两个 `<script src>` 改为本地路径 |
+
+---
+
+## 8. 依赖与兼容性
+
+- [Plotly.js 2.35.2](https://plotly.com/javascript/)：交互图表
+- [MathJax 3](https://www.mathjax.org/)：数学公式排版
+- 支持现代浏览器（Chrome、Edge、Firefox、Safari 最新版本）；页面宽度小于 900px 时自动切换为单列布局，可在手机上查看。
+
+---
+
+## 9. 可扩展方向
+
+- 改用可设置种子的随机数生成器，便于复现同一次模拟结果；
+- 增加"多次独立重复"的功能，展示估计值本身的抽样分布；
+- 把阈值 1 改为可调参数 t（0 < t ≤ 1 时 E(N) = eᵗ），比较不同阈值下的收敛情况。
